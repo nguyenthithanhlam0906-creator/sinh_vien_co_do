@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinh Viên Cố Đô</title>
+    
+    <!-- PHẦN 1: CSS (TRANG TRÍ GIAO DIỆN) -->
+    <style>
+        /* Cài đặt chung & Bảng màu chủ đạo (Bạn có thể đổi mã màu ở đây) */
+        :root {
+            --mau-chinh: #5B2C6F;      /* Tím Huế */
+            --mau-nhan: #D4AF37;       /* Vàng hoàng gia */
+            --mau-nen: #F8F9FA;        /* Nền xám nhạt dễ nhìn */
+            --mau-chu: #333333;        /* Chữ đen xám */
+            --trang: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--mau-nen);
+            color: var(--mau-chu);
+            line-height: 1.6;
+        }
+
+        /* Thanh điều hướng (Header / Menu) */
+        header {
+            background-color: var(--mau-chinh);
+            color: var(--trang);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--mau-nhan);
+        }
+
+        nav a {
+            color: var(--trang);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--mau-nhan);
+        }
+
+        /* Khu vực Banner chính (Hero Section) */
+        .banner {
+            background: linear-gradient(135deg, var(--mau-chinh), #3a1a47);
+            color: var(--trang);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: var(--mau-nhan);
+            color: #111;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e6c245;
+            transform: translateY(-2px);
+        }
+
+        /* Khu vực Nội dung chính (Container) */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--mau-chinh);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        /* Chia cột (Grid Layout) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Thẻ bài viết / Chức năng (Card) */
+        .card {
+            background: var(--trang);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--mau-chinh);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--mau-chinh);
+        }
+
+        /* Chân trang (Footer) */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PHẦN 2: HTML (CẤU TRÚC NỘI DUNG TRANG WEB) -->
+    
+    <!-- 1. Menu trên cùng -->
+    <header>
+        <div class="logo">SINH VIÊN CỐ ĐÔ</div>
+        <nav>
+            <a href="#trang-chu">Trang chủ</a>
+            <a href="#tin-tuc">Tin tức</a>
+            <a href="#goc-hoc-tap">Học tập</a>
+            <a href="#lien-he">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- 2. Banner giới thiệu -->
+    <section id="trang-chu" class="banner">
+        <h1>Chào mừng đến với Sinh Viên Cố Đô</h1>
+        <p>Không gian kết nối, chia sẻ tài liệu học tập, đời sống và văn hóa dành riêng cho cộng đồng sinh viên tại Huế.</p>
+        <button class="btn" onclick="chaoMung()">Khám phá ngay</button>
+    </section>
+
+    <!-- 3. Các chuyên mục chính -->
+    <div class="container" id="tin-tuc">
+        <h2 class="section-title">Chuyên Mục Nổi Bật</h2>
+        
+        <div class="grid">
+            <!-- Thẻ 1 -->
+            <div class="card">
+                <h3>📚 Góc Học Tập & Tài Liệu</h3>
+                <p>Tổng hợp đề cương ôn thi, tài liệu chuyên ngành và kinh nghiệm học tập từ các anh chị khóa trước.</p>
+            </div>
+
+            <!-- Thẻ 2 -->
+            <div class="card">
+                <h3>🍜 Ăn Gì - Ở Đâu Tại Huế</h3>
+                <p>Review quán ăn ngon - bổ - rẻ, góc cafe chạy deadline xuyên đêm và thông tin phòng trọ uy tín.</p>
+            </div>
+
+            <!-- Thẻ 3 -->
+            <div class="card">
+                <h3>🎉 Sự Kiện & Câu Lạc Bộ</h3>
+                <p>Cập nhật nhanh các hoạt động ngoại khóa, tình nguyện và tuyển thành viên của các CLB sinh viên.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Chân trang -->
+    <footer id="lien-he">
+        <p>&copy; 2026 Sinh Viên Cố Đô. Tự thiết kế và phát triển bởi sinh viên Huế.</p>
+    </footer>
+
+    <!-- PHẦN 3: JAVASCRIPT (XỬ LÝ TƯƠNG TÁC) -->
+    <script>
+        function chaoMung() {
+            alert("Chào bạn! Bạn có thể chỉnh sửa trực tiếp nội dung và màu sắc trong file HTML này để biến trang web thành của riêng mình.");
+        }
+    </script>
+
+</body>
+</html>
